@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emploi du temps</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="login-overlay" id="loginOverlay">
+    <div class="login-box">
+      <h1>Connexion</h1>
+      <form id="loginForm">
+        <label class="login-field">
+          <span>Identifiant</span>
+          <input id="loginUsername" type="text" autocomplete="username" required />
+        </label>
+        <label class="login-field">
+          <span>Mot de passe</span>
+          <input id="loginPassword" type="password" autocomplete="current-password" required />
+        </label>
+        <div class="login-actions">
+          <button class="action-button" id="loginButton" type="submit">Se connecter</button>
+        </div>
+        <div class="login-message" id="loginMessage"></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="app-shell" id="appShell">
+    <div class="topbar hidden" id="topBar">
+      <div class="topbar-user">
+        <span id="topUserInfo">Utilisateur</span>
+      </div>
+      <button class="action-button logout-button" id="logoutButton" type="button">Déconnexion</button>
+    </div>
+    <main class="content">
+      <section class="choices" id="choicesSection">
+        <button class="choice-card" id="openScheduleButton">
+          <span>Emploi du temps</span>
+        </button>
+        <button class="choice-card" id="openCalculatorButton">
+          <span>Calculatrice</span>
+        </button>
+        <button class="choice-card" id="openCalendarButton">
+          <span>Calendrier</span>
+        </button>
+        <button class="choice-card" id="openClockButton">
+          <span>Horloge</span>
+        </button>
+        <button class="choice-card" id="openTimerButton">
+          <span>Minuteur</span>
+        </button>
+        <button class="choice-card" id="openAlarmButton">
+          <span>Réveil</span>
+        </button>
+        <button class="choice-card" id="openSnakeButton">
+          <span>Snake</span>
+        </button>
+        <button class="choice-card" id="openContactsButton">
+          <span>Contacts</span>
+        </button>
+      </section>
+      <section class="settings-shortcut">
+        <button class="choice-card settings-card" id="openSettingsButton">
+          <span>Paramètres</span>
+        </button>
+      </section>
+
+      <section class="module module-hidden" id="scheduleModule">
+        <div class="module-header">
+          <button class="back-button" id="backScheduleButton">←</button>
+          <h1>Emploi du temps</h1>
+        </div>
+
+        <div class="schedule-panel">
+          <div class="schedule-controls">
+            <label>
+              Début
+              <div class="time-control">
+                <button type="button" class="time-arrow" data-input="startTime" data-step="1">▲</button>
+                <input id="startTime" type="time" value="08:00" step="3600" />
+                <button type="button" class="time-arrow" data-input="startTime" data-step="-1">▼</button>
+              </div>
+            </label>
+
+            <label>
+              Fin
+              <div class="time-control">
+                <button type="button" class="time-arrow" data-input="endTime" data-step="1">▲</button>
+                <input id="endTime" type="time" value="18:00" step="3600" />
+                <button type="button" class="time-arrow" data-input="endTime" data-step="-1">▼</button>
+              </div>
+            </label>
+          </div>
+
+          <div class="schedule-table-wrapper">
+            <table class="schedule-table" id="scheduleTable">
+              <thead>
+                <tr>
+                  <th>Heure</th>
+                  <th>Dim.</th>
+                  <th>Lun.</th>
+                  <th>Mar.</th>
+                  <th>Mer.</th>
+                  <th>Jeu.</th>
+                  <th>Ven.</th>
+                  <th>Sam.</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="module module-hidden" id="calculatorModule">
+        <div class="module-header">
+          <button class="back-button" id="backCalculatorButton">←</button>
+          <h1>Calculatrice</h1>
+        </div>
+
+        <div class="calculator-panel">
+          <div class="calculator-screen" id="calculatorScreen">0</div>
+          <div class="calculator-grid">
+            <button class="calc-button" data-value="7">7</button>
+            <button class="calc-button" data-value="8">8</button>
+            <button class="calc-button" data-value="9">9</button>
+            <button class="calc-button operator" data-value="/">÷</button>
+
+            <button class="calc-button" data-value="4">4</button>
+            <button class="calc-button" data-value="5">5</button>
+            <button class="calc-button" data-value="6">6</button>
+            <button class="calc-button operator" data-value="*">×</button>
+
+            <button class="calc-button" data-value="1">1</button>
+            <button class="calc-button" data-value="2">2</button>
+            <button class="calc-button" data-value="3">3</button>
+            <button class="calc-button operator" data-value="-">−</button>
+
+            <button class="calc-button" data-value="0">0</button>
+            <button class="calc-button" data-value=".">.</button>
+            <button class="calc-button" id="backspaceButton" data-value="back">←</button>
+            <button class="calc-button operator" data-value="+">+</button>
+
+            <button class="calc-button" id="clearButton">C</button>
+            <button class="calc-button equals" id="equalsButton">=</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="module module-hidden" id="calendarModule">
+        <div class="module-header">
+          <button class="back-button" id="backCalendarButton">←</button>
+          <h1>Calendrier</h1>
+        </div>
+
+        <div class="calendar-panel">
+          <div class="calendar-controls">
+            <button class="calendar-arrow" id="prevMonth">◀</button>
+            <div class="calendar-title" id="calendarTitle"></div>
+            <button class="calendar-arrow" id="nextMonth">▶</button>
+            <label>
+              Année
+              <input id="calendarYearInput" type="number" min="1900" max="2100" />
+            </label>
+          </div>
+          <table class="calendar-table">
+            <thead>
+              <tr>
+                <th>Dim</th>
+                <th>Lun</th>
+                <th>Mar</th>
+                <th>Mer</th>
+                <th>Jeu</th>
+                <th>Ven</th>
+                <th>Sam</th>
+              </tr>
+            </thead>
+            <tbody id="calendarBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="module module-hidden" id="clockModule">
+        <div class="module-header">
+          <button class="back-button" id="backClockButton">←</button>
+          <h1>Horloge</h1>
+        </div>
+
+        <div class="clock-panel">
+          <div class="clock-card">
+            <div class="clock-time" id="clockTime">00:00:00</div>
+            <div class="clock-date" id="clockDate">Lundi 1 janvier 2026</div>
+            <label class="clock-font-label">
+              Style d’écriture
+              <select id="clockFontSelect">
+                <option value="Inter, sans-serif">Moderne</option>
+                <option value="'Courier New', monospace">Monospace</option>
+                <option value="'Segoe UI', sans-serif">Élégant</option>
+                <option value="'Georgia', serif">Classique</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="module module-hidden" id="timerModule">
+        <div class="module-header">
+          <button class="back-button" id="backTimerButton">←</button>
+          <h1>Minuteur</h1>
+        </div>
+
+        <div class="timer-panel">
+          <div class="timer-inputs">
+            <label>
+              Heures
+              <input id="timerHours" type="number" min="0" max="23" value="0" />
+            </label>
+            <label>
+              Minutes
+              <input id="timerMinutes" type="number" min="0" max="59" value="0" />
+            </label>
+            <label>
+              Secondes
+              <input id="timerSeconds" type="number" min="0" max="59" value="30" />
+            </label>
+          </div>
+          <div class="timer-actions">
+            <button class="action-button" id="timerStartButton">Démarrer</button>
+            <button class="action-button" id="timerStopButton">Arrêter</button>
+            <button class="action-button" id="timerResetButton">Réinitialiser</button>
+          </div>
+          <div class="timer-display" id="timerDisplay">00:30:00</div>
+        </div>
+      </section>
+
+      <section class="module module-hidden" id="alarmModule">
+        <div class="module-header">
+          <button class="back-button" id="backAlarmButton">←</button>
+          <h1>Réveil</h1>
+        </div>
+
+        <div class="alarm-panel">
+          <div class="alarm-form">
+            <label>
+              Heure
+              <input id="alarmTime" type="time" />
+            </label>
+            <label>
+              Nom
+              <input id="alarmLabel" type="text" placeholder="Réveil" />
+            </label>
+            <button class="action-button" id="alarmAddButton">Ajouter</button>
+            <button class="action-button" id="alarmStopButton" type="button">Arrêter</button>
+          </div>
+          <div class="alarm-list" id="alarmList"></div>
+        </div>
+      </section>
+
+      <section class="module module-hidden" id="snakeModule">
+        <div class="module-header">
+          <button class="back-button" id="backSnakeButton">←</button>
+          <h1>Snake</h1>
+        </div>
+
+        <div class="snake-panel">
+          <div class="snake-info">
+            <div>Score : <span id="snakeScore">0</span></div>
+            <div>Meilleur score : <span id="snakeBestScore">0</span></div>
+          </div>
+          <div class="snake-canvas-wrapper">
+            <canvas id="snakeCanvas" width="320" height="320"></canvas>
+          </div>
+          <div class="snake-game-over hidden" id="snakeGameOverMessage">
+            <p>Partie terminée ! Appuie sur Recommencer pour rejouer.</p>
+          </div>
+          <div class="snake-actions">
+            <button class="action-button" id="snakeRestartButton">Recommencer</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="module module-hidden" id="contactsModule">
+        <div class="module-header contacts-header">
+          <button class="back-button" id="backContactsButton">←</button>
+          <h1>Contacts</h1>
+          <div class="contacts-header-actions">
+            <input id="contactSearchInput" type="search" placeholder="Rechercher un contact" />
+            <button class="action-button contact-add-button" id="addContactButton" type="button">+</button>
+          </div>
+        </div>
+
+        <div class="contacts-panel">
+          <div class="contact-editor hidden" id="contactEditor">
+            <h2 id="contactEditorTitle">Nouveau contact</h2>
+            <form id="contactForm">
+              <div class="contact-photo-field">
+                <img id="contactPhotoPreview" class="contact-photo-preview hidden" alt="Photo de profil" />
+                <label class="action-button contact-photo-label" for="contactPhotoInput">Ajouter une photo</label>
+                <input id="contactPhotoInput" type="file" accept="image/*" class="hidden" />
+              </div>
+              <label class="form-field">
+                <span>Prénom</span>
+                <input id="contactFirstName" type="text" required />
+              </label>
+              <label class="form-field">
+                <span>Nom</span>
+                <input id="contactLastName" type="text" required />
+              </label>
+              <label class="form-field">
+                <span>Téléphone</span>
+                <input id="contactPhone" type="tel" required />
+              </label>
+              <label class="form-field">
+                <span>Email</span>
+                <input id="contactEmail" type="email" />
+              </label>
+              <div class="account-actions contact-editor-actions">
+                <button class="action-button" id="contactSaveButton" type="submit">Enregistrer</button>
+                <button class="action-button" id="contactCancelButton" type="button">Annuler</button>
+              </div>
+            </form>
+          </div>
+          <div class="contact-delete-confirm hidden" id="contactDeleteConfirm">
+            <p>Voulez-vous vraiment supprimer ce contact ?</p>
+            <div class="account-actions contact-delete-actions">
+              <button class="action-button" id="contactDeleteConfirmYes" type="button">Oui</button>
+              <button class="action-button" id="contactDeleteConfirmNo" type="button">Non</button>
+            </div>
+          </div>
+          <div class="contact-list" id="contactList"></div>
+        </div>
+      </section>
+
+      <section class="module module-hidden" id="settingsModule">
+        <div class="module-header">
+          <button class="back-button" id="backSettingsButton">←</button>
+          <h1>Paramètres</h1>
+        </div>
+
+        <div class="settings-panel">
+          <div class="settings-top">
+            <div class="theme-options">
+              <h2>Couleur de l'interface</h2>
+              <div class="theme-buttons">
+                <button class="action-button theme-button" data-theme="blue">Bleu</button>
+                <button class="action-button theme-button" data-theme="red">Rouge</button>
+                <button class="action-button theme-button" data-theme="yellow">Jaune</button>
+                <button class="action-button theme-button" data-theme="white">Blanc</button>
+                <button class="action-button theme-button" data-theme="black">Noir</button>
+                <button class="action-button theme-button" data-theme="gray">Gris</button>
+              </div>
+            </div>
+            <div class="current-user-card">
+              <h2>Compte actuel</h2>
+              <p><strong id="currentUserName">Utilisateur</strong></p>
+              <p>Rôle : <span id="currentUserRole">-</span></p>
+            </div>
+          </div>
+
+          <div class="user-management" id="userManagementSection">
+            <div class="user-management-header">
+              <h2>Gestion des comptes</h2>
+              <p id="userManageNotice">Seul le fondateur et les administrateurs peuvent gérer les comptes.</p>
+            </div>
+            <form id="userCreateForm" class="user-form">
+              <h3>Créer un nouveau compte</h3>
+              <label class="form-field">
+                <span>Nom d'utilisateur</span>
+                <input id="newUsername" type="text" required />
+              </label>
+              <label class="form-field">
+                <span>Mot de passe</span>
+                <input id="newPassword" type="password" required />
+              </label>
+              <label class="form-field">
+                <span>Rôle</span>
+                <select id="newRole">
+                  <option value="user">Utilisateur</option>
+                  <option value="admin">Administrateur</option>
+                </select>
+              </label>
+              <button class="action-button" type="submit">Créer le compte</button>
+            </form>
+            <div class="account-list" id="accountList"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
